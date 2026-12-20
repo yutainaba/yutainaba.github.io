@@ -1,0 +1,481 @@
+<title>稲葉勇太 実績集</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: デジタル庁デザインシステム（DADS）の墨（solid-gray）だけで組むモノトーン。
+   FDEの読み手向けに「何者か1行＋数字3つ → 人とAIの分担 → 事例（課題→決めたこと→作ったもの→本番→結果）→ 速さと確かさ → 技術の幅 → 経歴」の順。 */
+:root{
+  --gray-900:#1a1a1a; --gray-800:#333333; --gray-700:#4d4d4d; --gray-600:#666666; --gray-536:#767676;
+  --gray-420:#949494; --gray-300:#b3b3b3; --gray-200:#cccccc; --gray-100:#e6e6e6; --gray-50:#f2f2f2; --white:#ffffff;
+  --bg:var(--white); --fg:var(--gray-900); --fg-2:var(--gray-600); --line:var(--gray-200); --line-strong:var(--gray-900); --fill:var(--gray-50); --invert-bg:var(--gray-900); --invert-fg:var(--white); --mid:var(--gray-420);
+  --f-sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-mono:"Noto Sans Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111111; --fg:#f2f2f2; --fg-2:#b3b3b3; --line:#4d4d4d; --line-strong:#f2f2f2; --fill:#1f1f1f; --invert-bg:#f2f2f2; --invert-fg:#111111; --mid:#666666; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111111; --fg:#f2f2f2; --fg-2:#b3b3b3; --line:#4d4d4d; --line-strong:#f2f2f2; --fill:#1f1f1f; --invert-bg:#f2f2f2; --invert-fg:#111111; --mid:#666666; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-sans);font-size:16px;line-height:1.7;letter-spacing:.02em;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:48px 72px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:72px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance;line-height:1.4}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+.eyebrow{font-family:var(--f-mono);font-size:13px;color:var(--fg-2);letter-spacing:.06em}
+.status{font-size:14px;color:var(--fg-2);border:1px dashed var(--line);padding:12px 16px}
+
+/* 表紙：何者か1行＋証拠の数字3つ */
+.cover{display:flex;flex-direction:column;gap:28px;border-bottom:2px solid var(--line-strong);padding-bottom:28px}
+.cover-top{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end}
+.cover h1{font-size:clamp(24px,3.4vw,38px);font-weight:700;letter-spacing:.01em}
+.cover h1 span.l{display:inline-block}
+.cover h1 .muted{color:var(--fg-2)}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14px}
+.meta dt{color:var(--fg-2)}
+.meta dd{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{font-size:12.5px;border:1px solid var(--line);padding:1px 10px;border-radius:999px}
+.tag:nth-child(-n+3){border-color:var(--fg);font-weight:700}
+.path{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.path .flow{flex:1}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-strong)}
+.num{padding:16px 16px 0 0;display:flex;flex-direction:column;gap:6px;min-width:0;border-right:1px solid var(--line);padding-left:16px}
+.num:first-child{padding-left:0}
+.num:last-child{border-right:0}
+.num .v{font-size:clamp(32px,4.4vw,48px);font-weight:700;line-height:1.1;letter-spacing:0}
+.num .v small{font-size:16px;margin-left:4px}
+.num .l{font-size:13px;color:var(--fg-2);line-height:1.5}
+
+/* セクション */
+.sec{display:flex;flex-direction:column;gap:20px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line-strong);padding-bottom:8px}
+.sec-head h2{font-size:20px;font-weight:700}
+
+/* 人とAIの分担 */
+.how{display:grid;grid-template-columns:88px repeat(4,1fr);border:1px solid var(--line-strong);font-size:13.5px;line-height:1.5}
+.how > div{padding:10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.how > div:nth-child(5n){border-right:0}
+.how > div:nth-last-child(-n+5){border-bottom:0}
+.how .h{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--fg-2);display:flex;align-items:center}
+.how .step{display:flex;flex-direction:column;gap:2px;border-bottom:1px solid var(--line-strong)}
+.how .step b{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em}
+.how .step span{font-size:15px;font-weight:700}
+.how .human{background:var(--invert-bg);color:var(--invert-fg);font-weight:700}
+.how .h.human-h{background:var(--invert-bg);color:var(--invert-fg)}
+.how .ai{color:var(--fg-2)}
+
+/* 事例 */
+.case{display:grid;grid-template-columns:180px 1fr;gap:24px;padding-block:32px;border-bottom:1px solid var(--line)}
+.case:first-child{padding-top:8px}
+.case:last-child{border-bottom:0}
+.case-side{display:flex;flex-direction:column;gap:8px}
+.case-side .code{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;color:var(--fg-2)}
+.case-side h3{font-size:20px;font-weight:700}
+.case-side .client{font-size:12.5px;line-height:1.5;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:2px}
+.case-side .client b{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:var(--fg-2);font-weight:400}
+.case-main{display:flex;flex-direction:column;gap:14px;min-width:0}
+.case-main .title{font-size:18px;font-weight:700}
+.quad{display:grid;grid-template-columns:1fr 1.15fr 1fr .9fr;border:1px solid var(--line-strong)}
+.quad > div{padding:12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-width:0}
+.quad > div:last-child{border-right:0;background:var(--invert-bg);color:var(--invert-fg)}
+.quad .qh{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:var(--fg-2)}
+.quad > div:last-child .qh{color:var(--invert-fg);opacity:.75}
+.quad p{font-size:13.5px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:4px}
+.chip{font-family:var(--f-mono);font-size:11px;letter-spacing:0;border:1px solid var(--fg);padding:0 6px;line-height:1.7;white-space:nowrap}
+.kpi{display:flex;flex-direction:column;gap:0}
+.kpi b{font-size:22px;line-height:1.25;letter-spacing:0}
+.kpi span{font-size:11.5px;line-height:1.45;opacity:.8}
+.quad p.behavior{font-size:12px;line-height:1.5;border-top:1px solid currentColor;padding-top:6px;margin-top:2px}
+.decided{display:grid;grid-template-columns:150px 1fr;gap:12px;border:2px solid var(--fg);padding:12px 14px}
+.decided .label{display:flex;flex-direction:column;gap:2px}
+.decided .label b{font-size:14px}
+.decided .label span{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:var(--fg-2)}
+.decided ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}
+.decided li{font-size:13.5px;line-height:1.55;padding-left:18px;position:relative}
+.decided li::before{content:"";position:absolute;left:0;top:.45em;width:9px;height:9px;background:var(--fg)}
+
+/* 図解の部品 */
+.dg{overflow-x:auto;border:1px solid var(--line);background:var(--fill);padding:16px}
+.flow{display:flex;align-items:stretch;flex-wrap:wrap;row-gap:12px}
+.node{border:1.5px solid var(--fg);background:var(--bg);padding:8px 10px;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:92px}
+.node b{font-size:13.5px;line-height:1.4}
+.node small{font-size:11.5px;color:var(--fg-2);line-height:1.4}
+.node.inv{background:var(--invert-bg);color:var(--invert-fg);border-color:var(--invert-bg)}
+.node.inv small{color:var(--invert-fg);opacity:.75}
+.node.dash{border-style:dashed}
+.arr{display:flex;align-items:center;padding:0 6px;font-family:var(--f-mono);color:var(--fg);font-size:16px}
+.arr small{font-size:11px;color:var(--fg-2);display:block;text-align:center}
+.arr .wrap-a{display:flex;flex-direction:column;align-items:center;gap:2px}
+.row-gap{display:flex;flex-direction:column;gap:12px;min-width:max-content}
+.ba{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:12px;min-width:520px}
+.ba .who{font-family:var(--f-mono);font-size:12px;color:var(--fg-2)}
+.ticks{display:grid;grid-template-columns:repeat(22,1fr);gap:4px}
+.ticks i{height:20px;border:1px solid var(--line)}
+.ticks i.on{background:var(--fg);border-color:var(--fg)}
+.ba .note{font-size:12.5px;color:var(--fg-2);white-space:nowrap}
+.caption{font-size:12px;color:var(--fg-2);margin-top:10px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{border:1.5px solid var(--fg);background:var(--bg);padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.4}
+.loop{display:grid;grid-template-columns:repeat(5,minmax(110px,1fr));gap:0;min-width:640px;align-items:stretch}
+.loop .node{min-width:0}
+.loop-back{margin-top:8px;border:1.5px dashed var(--fg);border-top:0;height:16px;margin-left:10%;margin-right:10%;position:relative}
+.loop-back span{position:absolute;left:50%;top:6px;transform:translateX(-50%);background:var(--fill);padding:0 8px;font-size:11.5px;color:var(--fg-2);white-space:nowrap}
+
+/* 速さと確かさ */
+.sq{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
+.sq h3{font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.sq h3 span{font-family:var(--f-mono);font-size:11.5px;font-weight:400;color:var(--fg-2);letter-spacing:.06em}
+.spd{display:flex;flex-direction:column}
+.spd-row{display:grid;grid-template-columns:180px 1fr;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.spd-row .lb{font-size:13px;line-height:1.45}
+.spd-row .lb small{display:block;font-size:11.5px;color:var(--fg-2)}
+.spd-track{position:relative;height:22px}
+.spd-track i{position:absolute;left:0;top:3px;height:16px;background:var(--fg)}
+.spd-track i.slow{background:var(--mid)}
+.spd-track b{position:absolute;top:0;font-family:var(--f-mono);font-size:12.5px;line-height:22px;padding-left:8px;white-space:nowrap}
+.spd-axis{display:grid;grid-template-columns:180px 1fr;gap:12px;padding-top:4px}
+.spd-axis div{position:relative;height:16px;font-family:var(--f-mono);font-size:10.5px;color:var(--fg-2)}
+.spd-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.spd-axis span:first-child{transform:none}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk div{border:1.5px solid var(--fg);padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.chk b{font-family:var(--f-mono);font-size:24px;line-height:1.2;letter-spacing:0}
+.chk b small{font-size:13px;margin-left:3px;font-family:var(--f-sans)}
+.chk span{font-size:12px;color:var(--fg-2);line-height:1.45}
+
+/* 技術の幅（事例×技術） */
+.mx-wrap{overflow-x:auto}
+.mx{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+.mx th,.mx td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}
+.mx thead th{font-family:var(--f-mono);font-size:11.5px;font-weight:700;letter-spacing:.04em;border-bottom:1px solid var(--line-strong);vertical-align:bottom}
+.mx thead th span{display:block;font-family:var(--f-sans);font-weight:400;color:var(--fg-2);font-size:11px;letter-spacing:0}
+.mx tbody th{text-align:left;font-weight:700;white-space:nowrap}
+.mx td i{display:inline-block;width:12px;height:12px;background:var(--fg)}
+.mx td.n{font-family:var(--f-mono);font-size:12px;color:var(--fg-2)}
+
+/* 経歴（年表：行ごとに期間の帯） */
+.gantt{display:flex;flex-direction:column;gap:0}
+.g-row{display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.g-row .who b{display:block;font-size:14px}
+.g-row .who span{font-size:12px;color:var(--fg-2)}
+.g-row.sub .who{padding-left:14px;border-left:2px solid var(--fg)}
+.g-track{position:relative;height:16px}
+.g-track i{position:absolute;top:0;height:16px;border:1.5px solid var(--fg)}
+.g-track i.bar{background:var(--fg)}
+.g-track i.bar2{background:var(--bg)}
+.g-track i.bar3{background:var(--mid);border-color:var(--mid)}
+.g-axis{display:grid;grid-template-columns:240px 1fr;gap:16px;padding-top:6px}
+.g-years{position:relative;height:16px;font-family:var(--f-mono);font-size:11px;color:var(--fg-2)}
+.g-years span{position:absolute;transform:translateX(-50%)}
+
+/* 最近の取り組み */
+.log{display:flex;flex-direction:column}
+.log-item{display:grid;grid-template-columns:96px 72px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}
+.log-item:last-child{border-bottom:0}
+.log-item .d,.log-item .c{font-family:var(--f-mono);font-size:12px;color:var(--fg-2)}
+.more{align-self:flex-start;font:inherit;font-size:14px;color:var(--fg);background:var(--bg);border:1px solid var(--fg);padding:6px 16px;cursor:pointer}
+.more:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+footer{font-size:12px;color:var(--fg-2);border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .quad{grid-template-columns:1fr 1fr}
+  .quad > div:nth-child(2){border-right:0}
+  .quad > div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .sq{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{gap:56px}
+  .cover-top{grid-template-columns:1fr;gap:16px}
+  .nums{grid-template-columns:1fr}
+  .num{border-right:0;border-bottom:1px solid var(--line);padding:12px 0}
+  .how{grid-template-columns:64px repeat(4,minmax(120px,1fr));overflow-x:auto}
+  .case{grid-template-columns:1fr;gap:12px}
+  .decided{grid-template-columns:1fr}
+  .decided ul{grid-template-columns:1fr}
+  .spd-row,.spd-axis{grid-template-columns:120px 1fr}
+  .log-item{grid-template-columns:1fr;gap:0}
+  .g-row,.g-axis{grid-template-columns:120px 1fr;gap:10px}
+}
+@media (max-width:480px){
+  .quad{grid-template-columns:1fr}
+  .quad > div{border-right:0;border-bottom:1px solid var(--line)}
+  .chk{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="cover">
+    <div class="cover-top">
+      <div>
+        <p class="eyebrow" id="badge">PORTFOLIO</p>
+        <h1 id="headline">建設の現場出身。<br><span class="muted l">現場の知識を、</span><br><span class="muted l">AIと仕組みにして本番で回す。</span></h1>
+        <div class="tags" id="tags"></div>
+      </div>
+      <dl class="meta" id="meta"></dl>
+    </div>
+    <section class="nums" id="nums" aria-label="証拠の数字"></section>
+    <div class="path" id="path" aria-label="現場の言葉で話せる根拠"></div>
+  </header>
+
+  <p class="status" id="status" hidden></p>
+
+  <section class="sec" aria-label="人とAIの分担">
+    <div class="sec-head"><h2>人が決め、AIで速く作る</h2><span class="eyebrow">HOW I WORK</span></div>
+    <div class="how" id="how"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>事例</h2><span class="eyebrow" id="case-count"></span></div>
+    <div id="cases"></div>
+  </section>
+
+  <section class="sec" aria-label="速さと確かさ">
+    <div class="sec-head"><h2>速さと確かさ</h2><span class="eyebrow">SPEED × SAFETY</span></div>
+    <div class="sq">
+      <div><h3>依頼から本番まで<span>LOG SCALE</span></h3><div id="speed"></div></div>
+      <div><h3>確かめた証拠<span>CHECKS</span></h3><div class="chk" id="checks"></div></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="技術の幅">
+    <div class="sec-head"><h2>技術の幅</h2><span class="eyebrow">STACK × CASE</span></div>
+    <div class="mx-wrap" id="matrix"></div>
+  </section>
+
+  <section class="sec" id="log-sec" hidden>
+    <div class="sec-head"><h2>最近の取り組み</h2><span class="eyebrow">日報から自動で追加</span></div>
+    <div class="log" id="log"></div>
+    <button class="more" id="log-more" type="button" hidden>もっと見る</button>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>経歴</h2><span class="eyebrow">2016 – 2027</span></div>
+    <div class="tl-wrap" id="timeline"></div>
+  </section>
+
+  <footer class="mono"><span>Inaba Yuta — Portfolio</span><span id="rev"></span></footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* 共有データに届かないとき（ローカル確認など）に使う控え。中身は共有データと同じ形。
+   共有データ側に無い項目（client/problem/build/stack/deploy、profile の how/speed/checks）は、ここから code ごとに補う。 */
+var FALLBACK = {
+  profile:{badge:"建設×AI ／ FORWARD DEPLOYED ENGINEER 志望 · 2027年春から首都圏",
+    headline:["建設の現場出身。",{t:"現場の知識を、",muted:true},{t:"AIと仕組みにして本番で回す。",muted:true}],
+    tags:["一級建築士（学科合格）","施工管理（UR修繕 月20〜30件並行）","Rhino / Grasshopper / BIM（Revit）","CFD（OpenFOAM・FDS）","AIエージェント（Claude）","業務設計・要件定義","kintone / REST API","Laravel / PHP / Python"],
+    path:[{b:"施工管理",s:"UR修繕 月20〜30件並行"},{b:"特注家具の製作管理・施工",s:"マンション・ホテル・商業施設"},{b:"DX推進室 室長",s:"業務・AI・IT基盤",m:"inv"}],
+    meta:[{k:"氏名",v:"稲葉 勇太"},{k:"現職",v:"アーティストリー DX推進室 室長"},{k:"前職",v:"UR賃貸の修繕 現場代理人"},{k:"学歴",v:"芝浦工業大学大学院（建築）修士"},{k:"資格",v:"一級建築士 学科合格（2026）、製図は2027年受験"}],
+    how:[
+      {b:"01 DISCOVERY",t:"現場に入る",human:"課題を数字で確かめる",ai:"議事録・集計の下ごしらえ"},
+      {b:"02 BUILD",t:"作る",human:"何を作り、何を作らないか",ai:"実装・原因の当たり付け"},
+      {b:"03 DEPLOY",t:"本番に出す",human:"切替の時刻・控え・旧処理の残し方",ai:"コードレビュー・確認スクリプト"},
+      {b:"04 OUTCOME",t:"成果まで持つ",human:"本番確認と依頼者への報告",ai:"夜間集計の見張り"}],
+    speed:[
+      {label:"作品報告書番号の選択を追加",sub:"変更前の設定を控えてから",min:15,v:"15分"},
+      {label:"不具合の受付→本番修正",sub:"同じ症状の3画面をまとめて",min:30,v:"約30分"},
+      {label:"掲示板を1日で3段階拡張",sub:"11:27・12:06・13:21に本番",min:50,v:"約1時間ごと"},
+      {label:"会議の宿題→本番反映",sub:"494件に適用",min:1440,v:"翌日"},
+      {label:"案件管理を1つのシステムに",sub:"7業務・二重入力の解消",min:259200,v:"半年",slow:true}],
+    checks:[
+      {v:"0",u:"件",l:"494件の一括保存での競合"},
+      {v:"0",u:"件",l:"アカウント停止後、全103アプリの使えなくなったもの"},
+      {v:"0",u:"本",l:"CAMテスト20本での削り込み"},
+      {v:"1",u:"℃",l:"CFDと実測の差（30℃ / 31℃）"},
+      {v:"9/9",u:"人",l:"KPI画面とkintoneの一致"},
+      {v:"59+5",u:"件",l:"全件照合で見つけた漏れ＋二重計上"}]},
+  figures:[
+    {order:1,label:"経理数名の毎日の手作業",value:"半日→0",unit:""},
+    {order:2,label:"不具合の受付から本番修正まで",value:"約30",unit:"分"},
+    {order:3,label:"10か月で本番投入したアプリ",value:"49",unit:"apps"},
+    {order:4,label:"データを届けた現場の職人",value:"約20",unit:"名"}],
+  cases:[
+    {order:1,code:"DX-01",label:"業務基盤",title:"案件の一生を、一本のデータの流れに",
+      client:"経理・施工管理・営業・経営（約25名）",
+      problem:"受注〜請求の7業務が紙と個人のExcelに分散。経理数名が毎日半日、二重入力していた。",
+      build:"kintoneで49アプリを新設（実装メンバー4名を統括）。日報の独自JS 13本を、APIだけで動く1本に作り直し。",
+      stack:["kintone JS","REST API","Customine","Claude"],
+      deploy:"切替は夜。旧処理は「停止」名で1か月残し、変更前の設定はGitに控え。停止後は全103アプリを点検。",
+      kpis:[{v:"半日→0",l:"経理の毎日の手作業"},{v:"25名",l:"現場〜経営が毎日利用"}],
+      decided:["保存し直しは全件でなく、必要な約1,000件に絞る","切替は夜に実施し、旧処理は1か月残す","一括書き込みは「他の欄が変わらない」を条件に。試行で外れた時点で止める","退職者アカウントは削除でなく使用停止"]},
+    {order:4,code:"AI-01",label:"AIエージェント運用",title:"問い合わせから本番修正までを、AIで回す",
+      client:"全社員（社内システムの利用者）",
+      problem:"不具合の報告がチャットに散らばり、一人の担当がボトルネック。夜間集計は止まっても通知が来ない。",
+      build:"チャットBotに届いた報告を、AIエージェントが振り分け→原因特定→修正。夜間集計の実行履歴はAIが毎日点検。",
+      stack:["Claude","LINE WORKS Bot","kintone JS","GitHub"],
+      deploy:"AIの修正は本人が本番で確認してから報告。同僚の改修はAIレビュー後、反映の可否を自分で判断。",
+      kpis:[{v:"約30分",l:"受付から本番修正"},{v:"×3",l:"見積作成のスピード"}],
+      decided:["本番確認と依頼者への報告は自分が持つ","通知のない夜間集計はAIに毎日見張らせる","本番とGitのずれは本番を正として、Git側をそろえる","AIアシスタントはライセンスのない人も使える形で全員に公開"]},
+    {order:6,code:"DX-03",label:"社内ポータル",title:"ライセンスの壁を、設計でこえる",
+      client:"職人約20名を含む全社員",
+      problem:"kintoneは1人1ライセンス。職人全員には付与できず、現場が会社の数字を見られなかった。",
+      build:"LaravelでポータルをつくりREST APIで夜間に取得。M365でログイン。見積・KPI・勤怠など約16ツール。",
+      stack:["Laravel / PHP","REST API","Microsoft 365","Claude"],
+      deploy:"影響の大きい変更は依頼元の話だけで進めず直接確認。新機能は管理者から段階公開、旧項目は消さずに残す。",
+      kpis:[{v:"約20名",l:"ライセンスなしで数字を見る職人"},{v:"0",l:"追加ライセンス"}],
+      behavior:"社長が毎日、数字を見るように",
+      decided:["第一フェーズは旧システムの再現を優先、改善は後","他人の作業時間が見える機能は入れない","誰が直したか残らない直接編集は入れない","有休の残日数は、まず管理者と労務担当だけに公開"]},
+    {order:5,code:"DX-02",label:"経営の数字",title:"現場の入力を、経営が毎日見る数字に",
+      client:"経営・経理・利益管理会議",
+      problem:"付加価値は月1回、経理がExcelで数日かけて計算。会議では「約7割が空欄」と言われていた。",
+      build:"日報・作品報告書・発注から夜間に自動集計。損益5項目を案件画面の最上部に。利益率を経路別に分析。",
+      stack:["kintone JS","krewData","Customine","Claude"],
+      deploy:"フォームを崩さず計算欄で映す。定期実行と重ならないよう見張って一括保存。2〜11月の全値を数え直して照合。",
+      kpis:[{v:"月1→毎日",l:"付加価値の集計"},{v:"494件",l:"会議の宿題を翌日に全件反映"}],
+      behavior:"社長が毎日、数字を見るように",
+      decided:["「約7割が空欄」を鵜呑みにせず集計で検証（仮の値と特定）","伝わらない用語を経営の言葉に言い換え","対象は承認者のいる画面だけ。スマホ表示は据え置き","深める業界を3つに絞る"]},
+    {order:2,code:"RD-01",label:"サウナ事業",title:"環境工学の知識で、設計の判断を計算で裏付ける",
+      client:"サウナ事業（設計チーム）",
+      problem:"給排気や防熱板の判断が経験頼りで、心地よさと安全の裏付けがなかった。",
+      build:"大学院のCFD研究の知識を、AIで解析環境に。Rhinoからの変換と夜間の自動計算をPythonで組み込み、材料台帳も整備。",
+      stack:["FDS / OpenFOAM","Python","Rhino","Claude"],
+      deploy:"海外試験室の実測と照合してから提言。報告書はポータルで全社公開し、知識は全10回の社内教材に（7回公開）。",
+      kpis:[{v:"30℃ / 31℃",l:"実測と計算（床から5cm）"},{v:"採用",l:"給排気の提言が設計に"}],
+      decided:["床工事が不要で、条例にそのまま合う案を選ぶ","不確かな数値は詰めすぎず、幅で示す","防熱板の機構は保守の周期まで比べて推奨"]},
+    {order:3,code:"MFG-01",label:"ものづくり×AI",title:"工房の加工の知識を、AIで5軸CAMに",
+      client:"家具工房（5軸加工機）",
+      problem:"壁ぎわの面をへこみと誤判定し、0.018mm食い込む不具合があった。",
+      build:"加工の勘所をAIエージェントに指示してCAMを内製。原因（工具の底の角での逃げ方向）を特定して修正。",
+      stack:["Claude","Python","Rhino"],
+      deploy:"10件×2経路＝20本で検証。実機は空運転から。現場の研修を担当・目標・期日つきでプロジェクト化。",
+      kpis:[{v:"0",l:"20本のテストでの削り込み"}],
+      decided:["数字を丸めて隠さず、原因から直させる","実機未検証のため、まず空運転から試す"]},],
+  career:[
+    {from:2016.3,to:2022.25,label:"芝浦工大・大学院（建築）",sub:"CFD研究・BIM・Webアルバイト",style:"bar3"},
+    {from:2022.25,to:2024.58,label:"日本総合住生活",sub:"UR賃貸の修繕 現場代理人・月20〜30件",style:"bar2"},
+    {from:2022.25,to:2023.25,label:"VBA写真台帳を自作",sub:"1年目。支店長を巻き込み支店全員に展開",style:"bar",sub2:true},
+    {from:2024.67,to:2025.75,label:"アーティストリー 特注家具",sub:"製作管理・現場施工／VBAで自主改善",style:"bar2"},
+    {from:2025.75,to:2026.58,label:"DX業務リーダー",sub:"半年で案件管理を一本化",style:"bar"},
+    {from:2026.58,to:2027.2,label:"DX推進室 室長",sub:"業務・AI／M365全社導入・メール移行・NW",style:"bar"}],
+  log:[]
+};
+/* 技術の幅の表の行（上から）。事例の stack にある名前で照合する。 */
+var STACK_ROWS=["kintone JS","REST API","Customine","krewData","Laravel / PHP","Claude","LINE WORKS Bot","GitHub","Microsoft 365","FDS / OpenFOAM","Python","Rhino"];
+/* ポートフォリオに出さない事例（共有データに残っていても描かない）。IT基盤は経歴側に吸収。 */
+var HIDE_CASES=["IT-01"];
+
+/* 事例ごとの図解（共有データの code で引く） */
+function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=String(text); return e; }
+function node(b, s, mod){ var n=el("div","node"+(mod?" "+mod:"")); n.appendChild(el("b",null,b)); if(s) n.appendChild(el("small",null,s)); return n; }
+function arrow(label){ var a=el("div","arr"); var w=el("div","wrap-a"); w.appendChild(el("span",null,"→")); if(label) w.appendChild(el("small",null,label)); a.appendChild(w); return a; }
+function flow(items){ var f=el("div","flow"); items.forEach(function(it,i){ if(i) f.appendChild(arrow(it.a)); f.appendChild(node(it.b,it.s,it.m)); }); return f; }
+function box(children, caption){ var d=el("div","dg"); children.forEach(function(c){ d.appendChild(c); }); if(caption) d.appendChild(el("p","caption",caption)); return d; }
+function freq(){ var wrap=el("div","row-gap");
+  [["BEFORE",[21],"月1回・経理がExcelで数日"],["AFTER",Array.from({length:22},function(_,i){return i;}),"毎日・夜間に自動集計"]].forEach(function(r){
+    var row=el("div","ba"); row.appendChild(el("span","who",r[0])); var t=el("div","ticks");
+    for(var i=0;i<22;i++){ var c=el("i"); if(r[1].indexOf(i)>=0) c.className="on"; t.appendChild(c); } row.appendChild(t); row.appendChild(el("span","note",r[2])); wrap.appendChild(row); });
+  return wrap; }
+var DIAGRAMS = {
+  "DX-01":function(){ return box([flow([{b:"業務日報",s:"作業時間"},{b:"作品報告書",s:"人工・原価"},{b:"発注・経費",s:"実費"},{b:"現場管理",s:"現場の損益",m:"inv"},{b:"案件管理",s:"案件の損益・承認",m:"inv"},{b:"請求",s:"締め日を自動計算"},{b:"振り返り",s:"学び・真因"}])],"紙と個人のExcelに分かれていた7つの業務を、1つの番号でつながるデータの流れに。"); },
+  "DX-02":function(){ return box([freq()],"1か月（営業日）あたりの集計回数。数字が見えるまでの遅れが1か月から1日に。"); },
+  "DX-03":function(){ return box([flow([{b:"kintone",s:"業務データ・ライセンス約25"},{b:"REST API",s:"夜間・定時に取得",m:"dash"},{b:"社内ポータル",s:"Laravel・M365でログイン",m:"inv"},{b:"全社員",s:"職人約20名を含む"}])],"ライセンスを買い足す代わりに、データの通り道を設計した。"); },
+  "AI-01":function(){ var g=el("div"); var l=el("div","loop");
+      [["社員が報告","チャットのBot"],["AIが振り分け","原因の当たりをつける"],["AIが修正","同じ症状の画面もまとめて"],["本人が本番確認","人が最後に責任を持つ"],["依頼者へ報告","受付から約30分"]].forEach(function(x,i){ l.appendChild(node(x[0],x[1],i===3?"inv":"")); });
+      g.appendChild(l); var back=el("div","loop-back"); back.appendChild(el("span",null,"平日8〜19時、30分ごとに巡回")); g.appendChild(back); return box([g]); },
+  "MFG-01":function(){ return box([flow([{b:"3D設計",s:"Rhino"},{b:"CAM",s:"AIに指示して内製",m:"inv"},{b:"テスト",s:"10件×2経路＝20本"},{b:"削り込み 0",s:"原因を特定して修正"}])]); },
+  "RD-01":function(){ return box([flow([{b:"設計モデル",s:"Rhinoから変換"},{b:"材料台帳",s:"部材・ストーブの値"},{b:"夜間計算",s:"FDS・OpenFOAM",m:"inv"},{b:"実測と照合",s:"VTT試験室：30℃ / 31℃"},{b:"設計に採用",s:"給排気の位置など"}])],"作る前に、心地よさと安全を計算で確かめる。"); }
+};
+
+function arr(v){ return Array.isArray(v)?v:[]; }
+function str(v){ return v==null?"":String(v); }
+function has(v){ return Array.isArray(v)?v.length>0:(v!=null&&v!==""); }
+function pick(a,b,k){ return a&&has(a[k])?a[k]:(b?b[k]:undefined); }
+var state={profile:null,figures:[],cases:[],logs:[],career:FALLBACK.career,logLimit:8};
+function prof(k){ return pick(state.profile,FALLBACK.profile,k); }
+/* 並び順（建築・ものづくりの知識を仕組みにした事例を前に）。共有データの order より優先。 */
+var CASE_ORDER=["DX-01","RD-01","MFG-01","AI-01","DX-02","DX-03"];
+function caseRank(c){ var i=CASE_ORDER.indexOf(c.code); return i<0?99:i; }
+function caseList(){ var cs=(state.cases.length?state.cases:FALLBACK.cases).slice().sort(function(a,b){ return caseRank(a)-caseRank(b); }); var fb={}; FALLBACK.cases.forEach(function(c){ fb[c.code]=c; });
+  return cs.filter(function(c){ return c&&HIDE_CASES.indexOf(c.code)<0; }).map(function(c){ var f=fb[c.code]||{}; var o={}; ["code","label","title","short","client","problem","build","stack","deploy","kpis","behavior","decided"].forEach(function(k){ o[k]=pick(c,f,k); }); o.title=o.short||f.title||o.title; return o; }); }
+
+function renderProfile(){
+  var b=prof("badge"); if(b) document.getElementById("badge").textContent=str(b);
+  var hl=arr(prof("headline")); if(hl.length){ var h=document.getElementById("headline"); h.replaceChildren();
+    hl.forEach(function(line,i){ if(i) h.appendChild(document.createElement("br")); if(line&&typeof line==="object") h.appendChild(el("span",line.muted?"muted l":"l",line.t)); else h.appendChild(el("span","l",str(line))); }); }
+  var tags=document.getElementById("tags"); tags.replaceChildren(); arr(prof("tags")).slice(0,8).forEach(function(t){ tags.appendChild(el("span","tag",t)); });
+  var pa=document.getElementById("path"); pa.replaceChildren(); var pl=arr(prof("path")); if(pl.length){ pa.appendChild(el("span","eyebrow","現場の言葉で話せる")); pa.appendChild(flow(pl)); }
+  var meta=document.getElementById("meta"); meta.replaceChildren(); arr(prof("meta")).forEach(function(m){ meta.appendChild(el("dt",null,m&&m.k)); meta.appendChild(el("dd",null,m&&m.v)); });
+  renderHow(); renderSpeed(); renderChecks();
+}
+function renderHow(){ var g=document.getElementById("how"); g.replaceChildren(); var hw=arr(prof("how"));
+  g.appendChild(el("div","h",""));
+  hw.forEach(function(x){ var d=el("div","step"); d.appendChild(el("b",null,x.b)); d.appendChild(el("span",null,x.t)); g.appendChild(d); });
+  g.appendChild(el("div","h human-h","人が決める")); hw.forEach(function(x){ g.appendChild(el("div","human",x.human)); });
+  g.appendChild(el("div","h","AIに任せる")); hw.forEach(function(x){ g.appendChild(el("div","ai",x.ai)); }); }
+function renderSpeed(){ var box=document.getElementById("speed"); box.replaceChildren();
+  var lo=Math.log10(10), hi=Math.log10(525600); function P(m){ return ((Math.log10(Math.max(m,10))-lo)/(hi-lo)*100); }
+  var wrap=el("div","spd");
+  arr(prof("speed")).forEach(function(s){ var r=el("div","spd-row"); var lb=el("div","lb",s.label); if(s.sub) lb.appendChild(el("small",null,s.sub)); r.appendChild(lb);
+    var t=el("div","spd-track"); var p=P(Number(s.min)||10); var bar=el("i",s.slow?"slow":null); bar.style.width=Math.max(p,1.5).toFixed(1)+"%"; t.appendChild(bar);
+    var v=el("b",null,s.v); if(p>78){ v.style.right=(100-p).toFixed(1)+"%"; v.style.paddingRight="8px"; v.style.paddingLeft="0"; v.style.color=s.slow?"var(--fg)":"var(--invert-fg)"; v.style.transform="none"; } else v.style.left=p.toFixed(1)+"%"; t.appendChild(v);
+    r.appendChild(t); wrap.appendChild(r); });
+  var ax=el("div","spd-axis"); ax.appendChild(el("span")); var d=el("div");
+  [[60,"1時間"],[1440,"1日"],[43200,"1か月"],[525600,"1年"]].forEach(function(x,i,a){ var s=el("span",null,x[1]); if(i===a.length-1){ s.style.right="0"; s.style.transform="none"; } else s.style.left=P(x[0]).toFixed(1)+"%"; d.appendChild(s); });
+  ax.appendChild(d); wrap.appendChild(ax); box.appendChild(wrap); }
+function renderChecks(){ var box=document.getElementById("checks"); box.replaceChildren();
+  arr(prof("checks")).forEach(function(c){ var d=el("div"); var b=el("b",null,c.v); if(c.u) b.appendChild(el("small",null,c.u)); d.appendChild(b); d.appendChild(el("span",null,c.l)); box.appendChild(d); }); }
+function renderNums(){ var box=document.getElementById("nums"); box.replaceChildren(); var f=state.figures.length?state.figures:FALLBACK.figures;
+  f.slice(0,3).forEach(function(x){ var d=el("div","num"); var v=el("span","v mono",x.value); if(x.unit) v.appendChild(el("small",null,x.unit)); d.appendChild(v); d.appendChild(el("span","l",x.label)); box.appendChild(d); }); }
+function quadCell(head, body){ var d=el("div"); d.appendChild(el("span","qh",head)); if(body) d.appendChild(el("p",null,body)); return d; }
+function renderCases(){ var box=document.getElementById("cases"); box.replaceChildren(); var cs=caseList();
+  cs.forEach(function(c){ var a=el("article","case");
+    var side=el("div","case-side"); side.appendChild(el("span","code",c.code)); side.appendChild(el("h3",null,c.label));
+    if(c.client){ var cl=el("div","client"); cl.appendChild(el("b",null,"CLIENT")); cl.appendChild(el("span",null,c.client)); side.appendChild(cl); }
+    a.appendChild(side);
+    var main=el("div","case-main"); main.appendChild(el("p","title",c.title));
+    var dg=DIAGRAMS[c.code]; if(dg) main.appendChild(dg());
+    if(c.problem||c.build||c.deploy){ var q=el("div","quad");
+      q.appendChild(quadCell("01 DISCOVERY 課題",c.problem));
+      var bd=quadCell("02 BUILD 作ったもの",c.build); if(arr(c.stack).length){ var ch=el("div","chips"); arr(c.stack).forEach(function(s){ ch.appendChild(el("span","chip",s)); }); bd.appendChild(ch); } q.appendChild(bd);
+      q.appendChild(quadCell("03 DEPLOY 出し方",c.deploy));
+      var oc=quadCell("04 OUTCOME 結果"); arr(c.kpis).forEach(function(k){ var d=el("div","kpi"); d.appendChild(el("b","mono",k.v)); d.appendChild(el("span",null,k.l)); oc.appendChild(d); }); if(c.behavior) oc.appendChild(el("p","behavior",c.behavior)); q.appendChild(oc);
+      main.appendChild(q); }
+    var dec=arr(c.decided);
+    if(dec.length){ var d=el("div","decided"); var lb=el("div","label"); lb.appendChild(el("b",null,"人が決めたこと")); lb.appendChild(el("span",null,"NOT THE AI")); d.appendChild(lb);
+      var ul=el("ul"); dec.slice(0,4).forEach(function(x){ ul.appendChild(el("li",null,x)); }); d.appendChild(ul); main.appendChild(d); }
+    a.appendChild(main); box.appendChild(a); });
+  document.getElementById("case-count").textContent=cs.length+" CASES · 課題 → 作ったもの → 本番 → 結果";
+  renderMatrix(cs); }
+function renderMatrix(cs){ var t=el("table","mx"); var th=el("thead"); var hr=el("tr"); hr.appendChild(el("th",null,""));
+  cs.forEach(function(c){ var h=el("th",null,c.code); h.appendChild(el("span",null,c.label)); hr.appendChild(h); }); hr.appendChild(el("th",null,"件数")); th.appendChild(hr); t.appendChild(th);
+  var rows=STACK_ROWS.slice(); cs.forEach(function(c){ arr(c.stack).forEach(function(s){ if(rows.indexOf(s)<0) rows.push(s); }); });
+  var tb=el("tbody");
+  rows.forEach(function(s){ var n=0; var tr=el("tr"); tr.appendChild(el("th",null,s));
+    cs.forEach(function(c){ var td=el("td"); if(arr(c.stack).indexOf(s)>=0){ td.appendChild(el("i")); td.setAttribute("aria-label","使用"); n++; } tr.appendChild(td); });
+    var tn=el("td","n",n); tr.appendChild(tn); if(n) tb.appendChild(tr); });
+  t.appendChild(tb); document.getElementById("matrix").replaceChildren(t); }
+function renderLog(){ var box=document.getElementById("log"); box.replaceChildren(); var all=[];
+  state.logs.forEach(function(m){ arr(m.entries).forEach(function(e){ if(e) all.push(e); }); });
+  all.sort(function(a,b){ return str(b.date).localeCompare(str(a.date)); });
+  all.slice(0,state.logLimit).forEach(function(e){ var r=el("div","log-item"); r.appendChild(el("span","d",e.date)); r.appendChild(el("span","c",e.case)); r.appendChild(el("span",null,e.text)); box.appendChild(r); });
+  document.getElementById("log-sec").hidden=!all.length; document.getElementById("log-more").hidden=all.length<=state.logLimit;
+  var dates=all.map(function(e){return str(e.date);}).sort(); document.getElementById("rev").textContent=dates.length?"最終更新 "+dates[dates.length-1]:""; }
+function renderTimeline(){ var y0=2016,y1=2027.4; function P(t){ return ((t-y0)/(y1-y0)*100).toFixed(2)+"%"; }
+  var g=el("div","gantt");
+  state.career.forEach(function(c){ var r=el("div","g-row"+(c.sub2?" sub":"")); var who=el("div","who"); who.appendChild(el("b",null,c.label)); who.appendChild(el("span",null,c.sub)); r.appendChild(who);
+    var tr=el("div","g-track"); var i=el("i",c.style); i.style.left=P(c.from); i.style.width="calc("+P(c.to)+" - "+P(c.from)+")"; tr.appendChild(i); r.appendChild(tr); g.appendChild(r); });
+  var ax=el("div","g-axis"); ax.appendChild(el("span")); var ys=el("div","g-years"); [2016,2018,2020,2022,2024,2026].forEach(function(yr){ var s=el("span",null,yr); s.style.left=P(yr); ys.appendChild(s); }); ax.appendChild(ys); g.appendChild(ax);
+  document.getElementById("timeline").replaceChildren(g); }
+
+document.getElementById("log-more").addEventListener("click",function(){ state.logLimit+=12; renderLog(); });
+renderProfile(); renderNums(); renderCases(); renderLog(); renderTimeline();
+
+var timer=setTimeout(function(){ var st=document.getElementById("status"); st.textContent="共有データにまだつながっていません。控えの内容を表示しています。"; st.hidden=false; },10000);
+(async function(){
+  var db = window.claude && typeof window.claude.use==="function" ? await window.claude.use("db") : null;
+  if(!db){ clearTimeout(timer); return; }
+  function fail(){ clearTimeout(timer); }
+  db.doc("profile/main").onSnapshot(function(s){ if(!s.metadata.fromCache) clearTimeout(timer); state.profile=s.exists?s.data():null; renderProfile(); }, fail);
+  db.collection("figures").orderBy("order").onSnapshot(function(q){ state.figures=q.docs.map(function(d){return d.data();}); renderNums(); }, fail);
+  db.collection("cases").orderBy("order").onSnapshot(function(q){ if(!q.metadata.fromCache) clearTimeout(timer); state.cases=q.docs.map(function(d){return d.data();}); renderCases(); }, fail);
+  db.collection("log").onSnapshot(function(q){ state.logs=q.docs.map(function(d){return d.data();}); renderLog(); }, fail);
+})();
+})();
+</script>
