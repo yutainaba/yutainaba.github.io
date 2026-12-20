@@ -322,6 +322,14 @@ var FALLBACK = {
       kpis:[{v:"約20名",l:"ライセンスなしで数字を見る職人"},{v:"0",l:"追加ライセンス"}],
       behavior:"社長が毎日、数字を見るように",
       decided:["第一フェーズは旧システムの再現を優先、改善は後","他人の作業時間が見える機能は入れない","誰が直したか残らない直接編集は入れない","有休の残日数は、まず管理者と労務担当だけに公開"]},
+    {order:7,code:"WEB-01",label:"自社サイト",title:"リブランディングに合わせて、自社サイトを刷新",
+      client:"経営・広報",
+      problem:"自社サイト（WordPress）の運用・改修とXserverへの移行を担当。リブランディングに合わせ、事業の見せ方を作り直す必要があった。",
+      build:"打ち合わせの文字起こしから作業を取り出し、AIエージェントに割り振り。社内の役割分担資料も作成。よくある質問を作り直し。",
+      stack:["WordPress","Xserver","GitHub","Claude"],
+      deploy:"開発サイトで作り、個別修正はPRで出して承認を経て反映。本番は承認後（未反映）。",
+      kpis:[{v:"進行中",l:"開発サイトで作成中・本番は未反映"}],
+      decided:["サウナの「関わり方」は切り替え式にせず、全パターンを1つの表で見せる","よくある質問は答えの決まった12問だけ出し、未定の11問は非表示","経営理念の文は正式決定まで本番に出さない","施主の了承が未確認の写真は、了承まで本番に出さない"]},
     {order:5,code:"DX-02",label:"経営の数字",title:"現場の入力を、経営が毎日見る数字に",
       client:"経営・経理・利益管理会議",
       problem:"付加価値は月1回、経理がExcelで数日かけて計算。会議では「約7割が空欄」と言われていた。",
@@ -353,11 +361,11 @@ var FALLBACK = {
     {from:2022.25,to:2023.25,label:"VBA写真台帳を自作",sub:"1年目。支店長を巻き込み支店全員に展開",style:"bar",sub2:true},
     {from:2024.67,to:2025.75,label:"アーティストリー 特注家具",sub:"製作管理・現場施工／VBAで自主改善",style:"bar2"},
     {from:2025.75,to:2026.58,label:"DX業務リーダー",sub:"半年で案件管理を一本化",style:"bar"},
-    {from:2026.58,to:2027.2,label:"DX推進室 室長",sub:"業務・AI／M365全社導入・メール移行・NW",style:"bar"}],
+    {from:2026.58,to:2027.2,label:"DX推進室 室長",sub:"業務・AI／M365全社導入・メール移行・NW／自社サイト刷新・リブランディング",style:"bar"}],
   log:[]
 };
 /* 技術の幅の表の行（上から）。事例の stack にある名前で照合する。 */
-var STACK_ROWS=["kintone JS","REST API","Customine","krewData","Laravel / PHP","Claude","LINE WORKS Bot","GitHub","Microsoft 365","FDS / OpenFOAM","Python","Rhino"];
+var STACK_ROWS=["kintone JS","REST API","Customine","krewData","Laravel / PHP","Claude","LINE WORKS Bot","GitHub","Microsoft 365","FDS / OpenFOAM","Python","Rhino","WordPress","Xserver"];
 /* ポートフォリオに出さない事例（共有データに残っていても描かない）。IT基盤は経歴側に吸収。 */
 var HIDE_CASES=["IT-01"];
 
@@ -380,7 +388,8 @@ var DIAGRAMS = {
       [["社員が報告","チャットのBot"],["AIが振り分け","原因の当たりをつける"],["AIが修正","同じ症状の画面もまとめて"],["本人が本番確認","人が最後に責任を持つ"],["依頼者へ報告","受付から約30分"]].forEach(function(x,i){ l.appendChild(node(x[0],x[1],i===3?"inv":"")); });
       g.appendChild(l); var back=el("div","loop-back"); back.appendChild(el("span",null,"平日8〜19時、30分ごとに巡回")); g.appendChild(back); return box([g]); },
   "MFG-01":function(){ return box([flow([{b:"3D設計",s:"Rhino"},{b:"CAM",s:"AIに指示して内製",m:"inv"},{b:"テスト",s:"10件×2経路＝20本"},{b:"削り込み 0",s:"原因を特定して修正"}])]); },
-  "RD-01":function(){ return box([flow([{b:"設計モデル",s:"Rhinoから変換"},{b:"材料台帳",s:"部材・ストーブの値"},{b:"夜間計算",s:"FDS・OpenFOAM",m:"inv"},{b:"実測と照合",s:"VTT試験室：30℃ / 31℃"},{b:"設計に採用",s:"給排気の位置など"}])],"作る前に、心地よさと安全を計算で確かめる。"); }
+  "RD-01":function(){ return box([flow([{b:"設計モデル",s:"Rhinoから変換"},{b:"材料台帳",s:"部材・ストーブの値"},{b:"夜間計算",s:"FDS・OpenFOAM",m:"inv"},{b:"実測と照合",s:"VTT試験室：30℃ / 31℃"},{b:"設計に採用",s:"給排気の位置など"}])],"作る前に、心地よさと安全を計算で確かめる。"); },
+  "WEB-01":function(){ return box([flow([{b:"打ち合わせ",s:"文字起こし"},{b:"作業の切り出し",s:"AIエージェントに割り振り"},{b:"開発サイト",s:"WordPress",m:"inv"},{b:"PR・承認",s:"個別修正ごと"},{b:"本番",s:"承認後・未反映",m:"dash"}])],"本番に出すのは、決まったものと了承の取れたものだけ。"); }
 };
 
 function arr(v){ return Array.isArray(v)?v:[]; }
@@ -390,7 +399,7 @@ function pick(a,b,k){ return a&&has(a[k])?a[k]:(b?b[k]:undefined); }
 var state={profile:null,figures:[],cases:[],logs:[],career:FALLBACK.career,logLimit:8};
 function prof(k){ return pick(state.profile,FALLBACK.profile,k); }
 /* 並び順（建築・ものづくりの知識を仕組みにした事例を前に）。共有データの order より優先。 */
-var CASE_ORDER=["DX-01","RD-01","MFG-01","AI-01","DX-02","DX-03"];
+var CASE_ORDER=["DX-01","RD-01","MFG-01","AI-01","DX-02","DX-03","WEB-01"];
 function caseRank(c){ var i=CASE_ORDER.indexOf(c.code); return i<0?99:i; }
 function caseList(){ var cs=(state.cases.length?state.cases:FALLBACK.cases).slice().sort(function(a,b){ return caseRank(a)-caseRank(b); }); var fb={}; FALLBACK.cases.forEach(function(c){ fb[c.code]=c; });
   return cs.filter(function(c){ return c&&HIDE_CASES.indexOf(c.code)<0; }).map(function(c){ var f=fb[c.code]||{}; var o={}; ["code","label","title","short","client","problem","build","stack","deploy","kpis","behavior","decided"].forEach(function(k){ o[k]=pick(c,f,k); }); o.title=o.short||f.title||o.title; return o; }); }
