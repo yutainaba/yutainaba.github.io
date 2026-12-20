@@ -249,7 +249,7 @@ footer{font-size:12px;color:var(--fg-2);border-top:1px solid var(--line);padding
   </section>
 
   <section class="sec" id="log-sec" hidden>
-    <div class="sec-head"><h2>最近の取り組み</h2><span class="eyebrow">日報から自動で追加</span></div>
+    <div class="sec-head"><h2>最近の取り組み</h2><span class="eyebrow">日報から · 新しい順</span></div>
     <div class="log" id="log"></div>
     <button class="more" id="log-more" type="button" hidden>もっと見る</button>
   </section>
@@ -290,7 +290,9 @@ var FALLBACK = {
       {v:"0",u:"本",l:"CAMテスト20本での削り込み"},
       {v:"1",u:"℃",l:"CFDと実測の差（30℃ / 31℃）"},
       {v:"9/9",u:"人",l:"KPI画面とkintoneの一致"},
-      {v:"59+5",u:"件",l:"全件照合で見つけた漏れ＋二重計上"}]},
+      {v:"59+5",u:"件",l:"全件照合で見つけた漏れ＋二重計上"},
+      {v:"51/51",u:"件",l:"立替の漏れと経理の未払いが完全一致（二重払いゼロを確定）"},
+      {v:"43/43",u:"行",l:"帳票の試し刷りで一致を確かめてから本番"}]},
   figures:[
     {order:1,label:"経理数名の毎日の手作業",value:"半日→0",unit:""},
     {order:2,label:"不具合の受付から本番修正まで",value:"約30",unit:"分"},
@@ -304,7 +306,7 @@ var FALLBACK = {
       stack:["kintone JS","REST API","Customine","Claude"],
       deploy:"切替は夜。旧処理は「停止」名で1か月残し、変更前の設定はGitに控え。停止後は全103アプリを点検。",
       kpis:[{v:"半日→0",l:"経理の毎日の手作業"},{v:"25名",l:"現場〜経営が毎日利用"}],
-      decided:["保存し直しは全件でなく、必要な約1,000件に絞る","切替は夜に実施し、旧処理は1か月残す","一括書き込みは「他の欄が変わらない」を条件に。試行で外れた時点で止める","退職者アカウントは削除でなく使用停止"]},
+      decided:["保存し直しは全件でなく、必要な約1,000件に絞る","切替は夜に実施し、旧処理は1か月残す","一括書き込みは「他の欄が変わらない」を条件に。試行で外れた時点で止める","単価は全員に公開、契約形態・勤務日数は管理者と労務担当だけの別アプリに分離"]},
     {order:4,code:"AI-01",label:"AIエージェント運用",title:"問い合わせから本番修正までを、AIで回す",
       client:"全社員（社内システムの利用者）",
       problem:"不具合の報告がチャットに散らばり、一人の担当がボトルネック。夜間集計は止まっても通知が来ない。",
@@ -321,7 +323,7 @@ var FALLBACK = {
       deploy:"影響の大きい変更は依頼元の話だけで進めず直接確認。新機能は管理者から段階公開、旧項目は消さずに残す。",
       kpis:[{v:"約20名",l:"ライセンスなしで数字を見る職人"},{v:"0",l:"追加ライセンス"}],
       behavior:"社長が毎日、数字を見るように",
-      decided:["第一フェーズは旧システムの再現を優先、改善は後","他人の作業時間が見える機能は入れない","誰が直したか残らない直接編集は入れない","有休の残日数は、まず管理者と労務担当だけに公開"]},
+      decided:["第一フェーズは旧システムの再現を優先、改善は後","他人の作業時間が見える機能は入れない","打刻の結び付けは、本人確認の取れた人だけ先行","有休の残日数は、まず管理者と労務担当だけに公開"]},
     {order:7,code:"WEB-01",label:"リブランディング",title:"会社の方向づけから、自社サイトまで",
       client:"経営陣（幹部として参加）",
       problem:"自社サイト（WordPress）の運用・改修とXserverへの移行を担当。リブランディングに合わせ、事業の見せ方を作り直す必要があった。",
@@ -354,7 +356,7 @@ var FALLBACK = {
       stack:["Claude","Python","Rhino"],
       deploy:"10件×2経路＝20本で検証。実機は空運転から。現場の研修を担当・目標・期日つきでプロジェクト化。",
       kpis:[{v:"0",l:"20本のテストでの削り込み"}],
-      decided:["数字を丸めて隠さず、原因から直させる","実機未検証のため、まず空運転から試す"]},],
+      decided:["数字を丸めて隠さず、原因から直させる","実機未検証のため、まず空運転から試す","採算の関門は1号機の購入前に置く"]},],
   career:[
     {from:2016.3,to:2022.25,label:"芝浦工大・大学院（建築）",sub:"CFD研究・BIM・Webアルバイト",style:"bar3"},
     {from:2022.25,to:2024.58,label:"日本総合住生活",sub:"UR賃貸の修繕 現場代理人・月20〜30件",style:"bar2"},
@@ -363,7 +365,23 @@ var FALLBACK = {
     {from:2025.75,to:2026.58,label:"DX業務リーダー",sub:"半年で案件管理を一本化",style:"bar"},
     {from:2026.58,to:2027.2,label:"DX推進室 室長",sub:"業務・AI／M365全社導入・メール移行・NW／自社サイト刷新・リブランディング",style:"bar"},
     {from:2026.92,to:2027.2,label:"経営企画メンバーに選出",sub:"2026年12月〜。室長と兼務で経営の数字・財務分析に参加",style:"bar",sub2:true}],
-  log:[]
+  log:[{entries:[
+    {date:"2026-12-04",case:"DX-01",text:"退職者アカウントを停止。担当付け替えと自動処理18か所の切替後、全103アプリを点検し影響ゼロ"},
+    {date:"2026-12-04",case:"DX-01",text:"管理部の入力状況を日報ごとに自動判定する欄を追加。既存306件に反映、未入力を一覧で絞込可能に"},
+    {date:"2026-12-04",case:"DX-02",text:"工房の作業効率と標準のある作業の割合を月別の表に追加。2〜11月の全値を数え直しで照合"},
+    {date:"2026-12-05",case:"DX-01",text:"新業務日報に作品報告書番号の選択を本番投入。手順書とポータルの操作ページも同日差し替え"},
+    {date:"2026-12-05",case:"DX-01",text:"再利用で不要・完了の行が写る不具合を直近100件で実測し、行ごとに状態を見る処理で解消"},
+    {date:"2026-12-05",case:"DX-03",text:"同僚のポータル改修をAIコードレビューにかけて本番反映。指摘は次の改修に回す運用"},
+    {date:"2026-12-15",case:"DX-02",text:"締まった全現場の利益率を経路別に集計、利益差は仕様と値決めの主体で生まれると特定し営業方針へ"},
+    {date:"2026-12-15",case:"DX-03",text:"社内ポータルに3改修を朝のうちに本番反映（KPI画面の新設ほか）"},
+    {date:"2026-12-16",case:"DX-01",text:"経費・手当から立替合計への流し込みを全件突き合わせ。漏れ59件と二重計上5件を特定し経理と確認"},
+    {date:"2026-12-16",case:"DX-03",text:"タイムレコーダーを本人確認の取れた15人から先行して結び付け。KPI画面は9人全員でkintoneと一致を確認"},
+    {date:"2026-12-17",case:"DX-01",text:"完了日が空の677件を移行分と特定し自動設定を修正。過去分の書き込みは試行2件で止めて検証"},
+    {date:"2026-12-17",case:"DX-01",text:"従業員マスタを再設計。単価・編集権限・契約情報の持ち方を決め、契約情報は限定公開の別アプリへ"},
+    {date:"2026-12-17",case:"DX-03",text:"有休の残り日数表示を管理者と労務担当に限定して本番投入。全社公開の前段階"},
+    {date:"2026-12-18",case:"MFG-01",text:"研磨ロボット導入を検証。1号機の購入前に、アームの6か月レンタル試験で採算を確かめる段階づけを提案"},
+    {date:"2026-12-18",case:"DX-01",text:"立替の漏れ51件が経理の未払いと完全一致。二重払いなしを確定させてから集計に反映"},
+    {date:"2026-12-18",case:"DX-01",text:"従業員マスタの帳票を試し刷りし43行すべて一致を確認してから本番に投入"}]}]
 };
 /* 技術の幅の表の行（上から）。事例の stack にある名前で照合する。 */
 var STACK_ROWS=["kintone JS","REST API","Customine","krewData","Laravel / PHP","Claude","LINE WORKS Bot","GitHub","Microsoft 365","FDS / OpenFOAM","Python","Rhino","WordPress","Xserver"];
@@ -397,7 +415,7 @@ function arr(v){ return Array.isArray(v)?v:[]; }
 function str(v){ return v==null?"":String(v); }
 function has(v){ return Array.isArray(v)?v.length>0:(v!=null&&v!==""); }
 function pick(a,b,k){ return a&&has(a[k])?a[k]:(b?b[k]:undefined); }
-var state={profile:null,figures:[],cases:[],logs:[],career:FALLBACK.career,logLimit:8};
+var state={profile:null,figures:[],cases:[],logs:FALLBACK.log,career:FALLBACK.career,logLimit:8};
 function prof(k){ return pick(state.profile,FALLBACK.profile,k); }
 /* 並び順（建築・ものづくりの知識を仕組みにした事例を前に）。共有データの order より優先。 */
 var CASE_ORDER=["DX-01","RD-01","MFG-01","AI-01","DX-02","DX-03","WEB-01"];
@@ -485,7 +503,7 @@ var timer=setTimeout(function(){ var st=document.getElementById("status"); st.te
   db.doc("profile/main").onSnapshot(function(s){ if(!s.metadata.fromCache) clearTimeout(timer); state.profile=s.exists?s.data():null; renderProfile(); }, fail);
   db.collection("figures").orderBy("order").onSnapshot(function(q){ state.figures=q.docs.map(function(d){return d.data();}); renderNums(); }, fail);
   db.collection("cases").orderBy("order").onSnapshot(function(q){ if(!q.metadata.fromCache) clearTimeout(timer); state.cases=q.docs.map(function(d){return d.data();}); renderCases(); }, fail);
-  db.collection("log").onSnapshot(function(q){ state.logs=q.docs.map(function(d){return d.data();}); renderLog(); }, fail);
+  db.collection("log").onSnapshot(function(q){ state.logs=q.docs.length?q.docs.map(function(d){return d.data();}):FALLBACK.log; renderLog(); }, fail);
 })();
 })();
 </script>
